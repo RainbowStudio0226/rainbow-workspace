@@ -87,23 +87,26 @@
             overflow-x: hidden;
             position: relative;
             z-index: 100;
-            box-shadow: 2px 0 12px rgba(255, 107, 157, 0.15);
+            box-shadow: 2px 0 16px rgba(255, 107, 157, 0.2);
+            border-radius: 0 24px 24px 0;
         }
 
         .sidebar::-webkit-scrollbar { width: 0; }
 
         .sidebar-logo {
-            font-size: 28px;
+            font-size: 26px;
             margin-bottom: 8px;
             text-align: center;
             line-height: 1.2;
             writing-mode: vertical-rl;
             text-orientation: upright;
-            letter-spacing: 4px;
+            letter-spacing: 6px;
             color: #fff;
-            font-weight: 800;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.15);
-            padding: 8px 0;
+            font-weight: 700;
+            font-family: 'PingFang SC', 'Hiragino Sans GB', 'STZhongsong', 'KaiTi', '楷体', cursive, sans-serif;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2), 0 0 20px rgba(255,255,255,0.15);
+            padding: 10px 0;
+            border-radius: 18px;
         }
 
         .nav-divider {
@@ -116,27 +119,28 @@
 
         .nav-buttons {
             display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin-bottom: 8px;
+            flex-direction: row;
+            gap: 8px;
             width: 100%;
             align-items: center;
+            justify-content: center;
         }
 
         .nav-btn {
-            width: 44px;
-            height: 44px;
+            width: 48px;
+            height: 48px;
             border: none;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.25);
+            border-radius: 18px;
+            background: rgba(255,255,255,0.3);
             color: #fff;
-            font-size: 20px;
+            font-size: 22px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: all 0.25s ease;
             backdrop-filter: blur(4px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
 
         .nav-btn:active {
@@ -169,14 +173,29 @@
             align-items: center;
             flex: 1;
             padding-bottom: 8px;
+            overflow-y: auto;
+        }
+
+        .nav-items::-webkit-scrollbar { width: 0; }
+
+        .nav-buttons-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 2px solid rgba(255,255,255,0.25);
+            margin-top: 4px;
+            flex-shrink: 0;
         }
 
         .nav-item {
-            width: 52px;
-            min-height: 52px;
+            width: 56px;
+            min-height: 56px;
             border: none;
-            border-radius: 16px;
-            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            background: rgba(255,255,255,0.22);
             color: #fff;
             cursor: pointer;
             display: flex;
@@ -211,8 +230,9 @@
         .nav-item.active {
             background: #fff;
             color: var(--rainbow-1);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.15);
-            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+            transform: scale(1.06);
+            border-radius: 20px;
         }
 
         .nav-item.active .nav-icon {
@@ -1119,6 +1139,120 @@
             font-size: 16px;
         }
 
+
+        /* 网络热梗板块 */
+        .meme-card {
+            border-left: 4px solid var(--rainbow-7);
+        }
+
+        .meme-word {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 8px 0;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, #FFF3E0, #FFF8E1);
+            border-radius: var(--radius-sm);
+            display: inline-block;
+        }
+
+        .meme-word .en-tag {
+            font-size: 13px;
+            color: var(--rainbow-4);
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        .meme-meaning {
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 8px 0;
+        }
+
+        .meme-meaning strong {
+            color: var(--rainbow-1);
+        }
+
+        .meme-scene {
+            font-size: 12px;
+            color: var(--text-sub);
+            padding: 8px 12px;
+            background: #F5F5FA;
+            border-radius: var(--radius-sm);
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+        .meme-scene .scene-label {
+            font-weight: 700;
+            color: var(--rainbow-3);
+        }
+
+        /* 口才训练板块 */
+        .speech-card {
+            border-left: 4px solid var(--rainbow-6);
+        }
+
+        .speech-text {
+            font-size: 15px;
+            line-height: 2;
+            color: var(--text-main);
+            padding: 14px;
+            background: linear-gradient(135deg, #E0F7FA, #E8F5E9);
+            border-radius: var(--radius-sm);
+            margin: 8px 0;
+            font-weight: 500;
+        }
+
+        .speech-tip {
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 10px 12px;
+            background: #E8F5E9;
+            border-radius: var(--radius-sm);
+            margin-top: 8px;
+        }
+
+        .speech-tip strong {
+            color: var(--rainbow-3);
+        }
+
+        .speech-exercise {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px;
+            margin-bottom: 6px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+        }
+
+        .speech-exercise:nth-child(odd) { background: #E0F7FA; }
+        .speech-exercise:nth-child(even) { background: #E8F5E9; }
+
+        .speech-exercise .ex-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .speech-exercise .ex-content {
+            flex: 1;
+        }
+
+        .speech-exercise .ex-title {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .speech-exercise .ex-desc {
+            font-size: 12px;
+            color: var(--text-sub);
+            line-height: 1.5;
+        }
+
 </style>
 </head>
 <body>
@@ -1128,19 +1262,20 @@
             <div class="sidebar-logo">🌈彩虹</div>
             <div class="nav-divider"></div>
 
-            <!-- 固定操作按钮 -->
-            <div class="nav-buttons">
-                <button class="nav-btn add-btn" onclick="openAddModal()" title="添加板块">
-                    ＋
-                </button>
-                <button class="nav-btn del-btn" onclick="openDeleteModal()" title="删除板块">
-                    🗑
-                </button>
-            </div>
-            <div class="nav-divider2"></div>
-
             <!-- 板块列表（动态生成） -->
             <div class="nav-items" id="navItems"></div>
+
+            <!-- 底部固定操作按钮 -->
+            <div class="nav-buttons-bottom">
+                <div class="nav-buttons">
+                    <button class="nav-btn add-btn" onclick="openAddModal()" title="添加板块">
+                        ＋
+                    </button>
+                    <button class="nav-btn del-btn" onclick="openDeleteModal()" title="删除板块">
+                        🗑
+                    </button>
+                </div>
+            </div>
         </nav>
 
         <!-- 主内容区 -->
@@ -1513,6 +1648,8 @@
             { id: 'showcase', name: '带货话术', icon: '🛒', type: 'showcase', gradClass: 'grad-2' },
             { id: 'english', name: '英语学习', icon: '📚', type: 'english', gradClass: 'grad-3' },
             { id: 'gold', name: '黄金财经', icon: '💰', type: 'gold', gradClass: 'grad-5' },
+            { id: 'meme', name: '网络热梗', icon: '😎', type: 'meme', gradClass: 'grad-7' },
+            { id: 'speech', name: '口才训练', icon: '🎤', type: 'speech', gradClass: 'grad-6' },
             { id: 'custom1', name: '待定板块', icon: '⭐', type: 'custom', gradClass: 'grad-4', content: '这是一个预留的空白板块。\n\n你可以点击下方「编辑」按钮，把它改成任何你想要的内容：\n\n📝 每日待办清单\n💡 灵感记录本\n📊 数据看板\n📅 日程安排\n🎬 追剧追更记录\n\n或者点击左侧导航栏的「＋」按钮，添加更多新板块！\n\n🌈 这里是你的专属空间，随心定制~' }
         ];
 
@@ -1613,6 +1750,12 @@
                 case 'gold':
                     html += renderGold();
                     break;
+                case 'meme':
+                    html += renderMeme();
+                    break;
+                case 'speech':
+                    html += renderSpeech();
+                    break;
                 default:
                     html += renderCustom(sec);
             }
@@ -1626,6 +1769,8 @@
                 showcase: '3秒钩子话术 · 多品类口播 · 每日更新',
                 english: '零基础入门 · 每日30分钟 · 中英对照',
                 gold: '大盘金价 · 回收价 · 四大行报价 · 每日更新',
+                meme: '全网热梗热词 · 流行用语 · 每日更新',
+                speech: '朗读文稿 · 表达技巧 · 每日练习',
                 custom: '自定义板块 · 随心编辑'
             };
             return map[sec.type] || '自定义内容';
@@ -1762,6 +1907,167 @@
                     <div style="font-size:28px; margin-bottom:8px;">📈</div>
                     <div style="font-size:14px; font-weight:700; color:#E65100; margin-bottom:4px;">金价数据每日更新</div>
                     <div style="font-size:12px; color:#8D6E00;">投资有风险，以上价格仅供参考</div>
+                </div>
+            `;
+
+            return html;
+        }
+
+
+        // ===== 网络热梗热词板块 =====
+        function renderMeme() {
+            const memePool = [
+                { word: 'be like', en: 'be like', meaning: '<strong>be like</strong>：英文网络流行用法，意思是"就像是……"，用来引出某种状态或反应。中文语境下常用来描述一个人典型的行为模式。', scene: '场景：我妈看到我房间 be like：这猪窝是给人住的吗？' },
+                { word: '谁懂啊', en: '', meaning: '<strong>谁懂啊</strong>：表达强烈共鸣或无奈，意思是"有人能理解我吗"，常用于吐槽或分享心酸经历。', scene: '场景：加班到凌晨2点，谁懂啊家人们……' },
+                { word: '遥遥领先', en: '', meaning: '<strong>遥遥领先</strong>：源自华为发布会，后成为全网热梗，用来形容某方面远超同行、甩别人几条街。也可反讽使用。', scene: '场景：这奶茶的糖分量，遥遥领先整个奶茶界。' },
+                { word: 'i人 / e人', en: 'introvert / extrovert', meaning: '<strong>i人/e人</strong>：源自MBTI人格测试，i人=内向型，e人=外向型。已成为年轻人社交标签。', scene: '场景：作为一个i人，最怕的事就是被拉去团建。' },
+                { word: '尊嘟假嘟', en: '', meaning: '<strong>尊嘟假嘟</strong>：谐音"真的假的"，卖萌说法，语气可爱化，常用于聊天中表示惊讶或质疑。', scene: '场景：他居然给你转了520？尊嘟假嘟！' },
+                { word: '情绪价值', en: 'emotional value', meaning: '<strong>情绪价值</strong>：指一个人能给他人带来的情感满足和正面影响。已成为择偶、交友的重要标准。', scene: '场景：谈恋爱最重要的就是情绪价值，钱可以赚，情绪价值给不了就是不行。' },
+                { word: '松弛感', en: 'chill / relaxed', meaning: '<strong>松弛感</strong>：形容一种不紧绷、不焦虑、自然从容的状态。当下最火的生活态度关键词。', scene: '场景：看她逛街的样子，满满的松弛感，一点都不卷。' },
+                { word: '搭子', en: 'buddy / partner', meaning: '<strong>搭子</strong>：指在某项具体活动中的伙伴，如"饭搭子""旅游搭子""运动搭子"。比朋友轻，比熟人重。', scene: '场景：周末有人想做我的咖啡搭子吗？新开了一家店。' },
+                { word: '显眼包', en: '', meaning: '<strong>显眼包</strong>：形容在人群中特别突出、引人注目的人，略带调侃但不含贬义，常用来形容活泼爱表现的朋友。', scene: '场景：聚会穿最亮的那个人，妥妥的显眼包。' },
+                { word: 'crush', en: 'crush', meaning: '<strong>crush</strong>：英文流行词，指短暂的暗恋、心动对象。比"喜欢"更轻量，比"爱"更朦胧。', scene: '场景：今天地铁上碰到一个crush，帅到我了。' },
+                { word: '又幸福了', en: '', meaning: '<strong>又幸福了</strong>：调侃语气，本意是羡慕别人的幸福，后演变成自嘲或反讽，也可以真心感叹。', scene: '场景：看到别人周末去旅游，又幸福了姐/哥。' },
+                { word: 'city不city', en: '', meaning: '<strong>city不city</strong>：源自外国博主游中国时的口头禅，意思是"洋不洋气""潮不潮"，火爆全网。', scene: '场景：这装修也太city了吧，拍照绝了！' }
+            ];
+
+            const items = getDailyItems(memePool, 5);
+            let html = '';
+
+            html += `<div style="font-size:13px; font-weight:700; color:var(--rainbow-7); margin-bottom:8px; display:flex; align-items:center; gap:4px;">🔥 今日热梗热词 TOP5</div>`;
+
+            items.forEach((item, i) => {
+                html += `
+                    <div class="card meme-card">
+                        <div class="card-title">
+                            <span class="card-tag tag-warm">热梗${i+1}</span>
+                            <span>😎 流行用语</span>
+                        </div>
+                        <div class="meme-word">${item.word}${item.en ? '<span class="en-tag">(' + item.en + ')</span>' : ''}</div>
+                        <div class="meme-meaning">${item.meaning}</div>
+                        <div class="meme-scene"><span class="scene-label">💬 使用场景：</span>${item.scene}</div>
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="card" style="background:linear-gradient(135deg, #FFF3E0, #FFF8E1); text-align:center; padding:20px;">
+                    <div style="font-size:28px; margin-bottom:8px;">🌐</div>
+                    <div style="font-size:14px; font-weight:700; color:var(--rainbow-7); margin-bottom:4px;">紧跟网络潮流</div>
+                    <div style="font-size:12px; color:var(--text-sub);">每日更新热梗，做短视频不落伍</div>
+                </div>
+            `;
+
+            return html;
+        }
+
+        // ===== 口才表达训练板块 =====
+        function renderSpeech() {
+            const speechPool = [
+                {
+                    title: '坚持的力量',
+                    text: '人生就像一场马拉松，不在于你起跑有多快，而在于你能否坚持到最后。每一个成功的人，都不是天生的赢家，而是在别人放弃的时候，选择了再坚持一下。记住，今天的努力，是为了明天不后悔。哪怕只进步一点点，日积月累，也会成为别人仰望的高度。',
+                    tips: [
+                        { icon: '🐌', title: '慢速朗读法', desc: '先慢速读3遍，每个字咬字清晰，不追求速度，追求准确' },
+                        { icon: '🎵', title: '节奏朗读法', desc: '按4-4拍节奏朗读，每4个字一停顿，训练语感节奏' },
+                        { icon: '📱', title: '录音对比法', desc: '录下自己的朗读，回放听哪里卡顿/重复，针对性改进' }
+                    ],
+                    technique: '<strong>今日技巧：停顿艺术</strong>——说话不是越快越好，适当的停顿反而更有力量。在关键信息前停顿1秒，能极大提升表达的说服力。比如："这个方案最大的优势是……（停顿）……成本最低。"'
+                },
+                {
+                    title: '沟通的温度',
+                    text: '真正会说话的人，不是口若悬河，而是懂得倾听。沟通的最高境界，是让对方觉得被理解、被尊重。一句温暖的话，可以化解十年隔阂；一句伤人的话，可能毁掉一段关系。说话之前先想一想：这句话说出去，对方会是什么感受？换个角度，世界就不一样了。',
+                    tips: [
+                        { icon: '👄', title: '复述练习法', desc: '读完一段话后，用自己的话复述出来，训练理解和表达转换能力' },
+                        { icon: '⏱️', title: '限时表达法', desc: '给自己30秒，把一个观点说清楚，训练简洁表达能力' },
+                        { icon: '🎯', title: '关键词串联法', desc: '选5个关键词，用一段话串联起来，训练逻辑组织能力' }
+                    ],
+                    technique: '<strong>今日技巧：三点法则</strong>——表达观点时用"第一、第二、第三"的结构，听众更容易记住，你自己也不容易跑题。比如："我觉得这个方案好，有三点原因：第一……"'
+                },
+                {
+                    title: '自信的表达',
+                    text: '自信不是天生的，是练出来的。每一次开口说话，都是一次锻炼。不要害怕说错，说错了就纠正，纠正了就进步。真正阻碍我们的，不是能力的不足，而是恐惧本身。当你敢于在人群中开口的那一刻，你就已经赢了一半。声音可以发抖，但话一定要说完。',
+                    tips: [
+                        { icon: '🗣️', title: '大声朗读法', desc: '每天大声朗读5分钟，声音洪亮，训练气息和发声底气' },
+                        { icon: '🪞', title: '对镜练习法', desc: '对着镜子说话，观察自己的表情和肢体语言，调整到自然状态' },
+                        { icon: '📝', title: '先写后说法', desc: '重要场合先写好稿子，背熟后脱稿说，减少磕巴和重复' }
+                    ],
+                    technique: '<strong>今日技巧：填充词清理</strong>——留意自己说话时的"嗯""啊""那个""就是"等填充词，刻意减少。停顿不说话，比不停说"嗯"更显从容。'
+                },
+                {
+                    title: '故事的力量',
+                    text: '人类天生爱听故事。一个道理干巴巴地讲，没人听得进去；但包装成故事，人人都会被吸引。好故事有三个要素：冲突、转折、结局。先抛出问题制造悬念，再经历波折，最后给出答案。学会了讲故事，你就掌握了最有感染力的表达方式。',
+                    tips: [
+                        { icon: '📖', title: '故事复述法', desc: '看一个短视频/文章后，用自己的话把故事完整复述一遍' },
+                        { icon: '🔗', title: '因果串联法', desc: '练习用"因为……所以……""虽然……但是……"造句，强化逻辑连接' },
+                        { icon: '🎭', title: '角色代入法', desc: '模仿不同角色说话的语气和节奏，训练声音的表现力' }
+                    ],
+                    technique: '<strong>今日技巧：画面感表达</strong>——说话时多用具体的画面而非抽象概念。不说"很热"，说"出门三分钟衣服就湿透了"。画面感越强，听众越投入。'
+                },
+                {
+                    title: '简洁的智慧',
+                    text: '聪明人说话，不是说得越多越好，而是能用最少的话把事情说清楚。有人说了一小时你没记住一句话，有人说了三句你记了一辈子。这就是简洁的力量。删掉多余的形容词，砍掉无意义的重复，只留下最核心的信息。少即是多，简即是美。',
+                    tips: [
+                        { icon: '✂️', title: '删减练习法', desc: '写一段话后，删掉30%的字数，保留核心意思，训练精简能力' },
+                        { icon: '🧩', title: '金字塔表达法', desc: '先说结论，再说原因，最后举例。结论先行，逻辑清晰' },
+                        { icon: '🔄', title: '改掉重复习惯', desc: '录音听自己说话，标记重复的词句，刻意练习不说第二遍' }
+                    ],
+                    technique: '<strong>今日技巧：一句话总结</strong>——每次说完一段话后，用一句话总结核心观点。如果总结不出来，说明你自己也没想清楚。想清楚才能说清楚。'
+                }
+            ];
+
+            const item = getDailyItems(speechPool, 1)[0];
+            let html = '';
+
+            // 今日朗读文稿
+            html += `
+                <div style="font-size:13px; font-weight:700; color:var(--rainbow-6); margin-bottom:8px; display:flex; align-items:center; gap:4px;">📖 今日朗读文稿</div>
+                <div class="card speech-card">
+                    <div class="card-title">
+                        <span class="card-tag tag-new">朗读</span>
+                        <span>📝 ${item.title}</span>
+                    </div>
+                    <div class="speech-text">${item.text}</div>
+                </div>
+            `;
+
+            // 今日练习方法
+            html += `
+                <div style="font-size:13px; font-weight:700; color:var(--rainbow-6); margin:16px 0 8px; display:flex; align-items:center; gap:4px;">💪 今日练习方法</div>
+                <div class="card">
+            `;
+
+            item.tips.forEach(tip => {
+                html += `
+                    <div class="speech-exercise">
+                        <span class="ex-icon">${tip.icon}</span>
+                        <div class="ex-content">
+                            <div class="ex-title">${tip.title}</div>
+                            <div class="ex-desc">${tip.desc}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            // 表达技巧
+            html += `
+                <div class="card" style="background:linear-gradient(135deg, #E0F7FA, #E8F5E9);">
+                    <div class="card-title">
+                        <span class="card-tag" style="background:#E0F7FA; color:#00695C;">技巧</span>
+                        <span>💡 今日表达技巧</span>
+                    </div>
+                    <div class="speech-tip">${item.technique}</div>
+                </div>
+            `;
+
+            // 鼓励语
+            html += `
+                <div class="card" style="background:linear-gradient(135deg, #E8F5E9, #E0F7FA); text-align:center; padding:20px;">
+                    <div style="font-size:28px; margin-bottom:8px;">🎤</div>
+                    <div style="font-size:14px; font-weight:700; color:var(--rainbow-3); margin-bottom:4px;">每天朗读5分钟</div>
+                    <div style="font-size:12px; color:var(--text-sub);">改掉磕巴啰嗦，说话越来越流畅</div>
                 </div>
             `;
 
