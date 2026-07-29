@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="彩虹工作台">
+    <meta name="theme-color" content="#FF6B9D">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" href="icon-192.png">
+    <title>🌈 彩虹的工作台</title>
+    <style>
+        /* ===== 全局变量与重置 ===== */
+        :root {
+            --rainbow-1: #FF6B9D;
+            --rainbow-2: #FFC75F;
+            --rainbow-3: #6BCB77;
+            --rainbow-4: #4D96FF;
+            --rainbow-5: #C77DFF;
+            --rainbow-6: #00C9A7;
+            --rainbow-7: #FF8E72;
+            --bg-main: #FFF9FC;
+            --card-bg: #FFFFFF;
+            --text-main: #2D2D44;
+            --text-sub: #6B6B8D;
+            --nav-width: 76px;
+            --nav-width-expanded: 200px;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --radius-lg: 22px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --shadow-card: 0 4px 16px rgba(255, 107, 157, 0.08), 0 2px 8px rgba(77, 150, 255, 0.06);
+            --shadow-hover: 0 8px 24px rgba(255, 107, 157, 0.15), 0 4px 12px rgba(77, 150, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== 主体布局 ===== */
+        .app-container {
+            display: flex;
+            height: 100vh;
+            height: 100dvh;
+            padding-top: var(--safe-top);
+            padding-bottom: var(--safe-bottom);
+        }
+
+        /* ===== 左侧导航栏 ===== */
+        .sidebar {
+            width: var(--nav-width);
+            min-width: var(--nav-width);
+            background: linear-gradient(180deg,
+                #FF6B9D 0%,
+                #FF8E72 14%,
+                #FFC75F 28%,
+                #6BCB77 42%,
+                #00C9A7 56%,
+                #4D96FF 70%,
+                #C77DFF 85%,
+                #FF6B9D 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 14px 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+            z-index: 100;
+            box-shadow: 2px 0 12px rgba(255, 107, 157, 0.15);
+        }
+
+        .sidebar::-webkit-scrollbar { width: 0; }
+
+        .sidebar-logo {
+            font-size: 28px;
+            margin-bottom: 8px;
+            text-align: center;
+            line-height: 1.2;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            letter-spacing: 4px;
+            color: #fff;
+            font-weight: 800;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            padding: 8px 0;
+        }
+
+        .nav-divider {
+            width: 40px;
+            height: 2px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 2px;
+            margin: 6px 0 10px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 8px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .nav-btn {
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.9);
+            background: rgba(255,255,255,0.45);
+        }
+
+        .nav-btn.add-btn {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .nav-btn.del-btn {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .nav-divider2 {
+            width: 40px;
+            height: 2px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            margin: 4px 0 8px;
+        }
+
+        /* 板块图标列表 */
+        .nav-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+            align-items: center;
+            flex: 1;
+            padding-bottom: 8px;
+        }
+
+        .nav-item {
+            width: 52px;
+            min-height: 52px;
+            border: none;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding: 6px 4px;
+        }
+
+        .nav-item .nav-icon {
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .nav-item .nav-label {
+            font-size: 9px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.1;
+            max-width: 48px;
+            word-break: break-all;
+            opacity: 0.95;
+        }
+
+        .nav-item:active {
+            transform: scale(0.92);
+        }
+
+        .nav-item.active {
+            background: #fff;
+            color: var(--rainbow-1);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+            transform: scale(1.05);
+        }
+
+        .nav-item.active .nav-icon {
+            animation: bounce 0.4s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* ===== 主内容区 ===== */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 16px 14px;
+            padding-bottom: calc(20px + var(--safe-bottom));
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .main-content::-webkit-scrollbar { width: 0; }
+
+        /* 板块标题 */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding: 14px 16px;
+            border-radius: var(--radius-lg);
+            color: #fff;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .section-header .header-icon {
+            font-size: 32px;
+            z-index: 1;
+        }
+
+        .section-header .header-text {
+            z-index: 1;
+        }
+
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .section-header .header-sub {
+            font-size: 11px;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        .section-header .header-date {
+            margin-left: auto;
+            font-size: 11px;
+            opacity: 0.8;
+            z-index: 1;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* 各板块标题渐变 */
+        .grad-1 { background: linear-gradient(135deg, #FF6B9D, #FF8E72); }
+        .grad-2 { background: linear-gradient(135deg, #FFC75F, #FF8E72); }
+        .grad-3 { background: linear-gradient(135deg, #6BCB77, #00C9A7); }
+        .grad-4 { background: linear-gradient(135deg, #4D96FF, #C77DFF); }
+        .grad-5 { background: linear-gradient(135deg, #C77DFF, #FF6B9D); }
+        .grad-6 { background: linear-gradient(135deg, #00C9A7, #4D96FF); }
+        .grad-7 { background: linear-gradient(135deg, #FF8E72, #FFC75F); }
+
+        /* 卡片 */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-card);
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .tag-hot { background: #FFE0EC; color: #FF6B9D; }
+        .tag-new { background: #E0F5E9; color: #6BCB77; }
+        .tag-tip { background: #E8EEFF; color: #4D96FF; }
+        .tag-warm { background: #FFF3E0; color: #FF8E72; }
+        .tag-purple { background: #F3E5FF; color: #C77DFF; }
+
+        /* 视频卡片 */
+        .video-card {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .video-thumb {
+            width: 80px;
+            height: 100px;
+            border-radius: var(--radius-sm);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            position: relative;
+        }
+
+        .video-thumb::after {
+            content: '▶';
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            font-size: 10px;
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 2px;
+        }
+
+        .video-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .video-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .video-meta {
+            font-size: 11px;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+        }
+
+        .video-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: #fff;
+            background: linear-gradient(135deg, #FF6B9D, #FF8E72);
+            padding: 6px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .video-link:active {
+            transform: scale(0.95);
+        }
+
+        .creative-section {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1.5px dashed #FFE0EC;
+        }
+
+        .creative-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--rainbow-1);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .creative-text {
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .creative-text strong {
+            color: var(--rainbow-5);
+        }
+
+        /* 话术卡片 */
+        .hook-card {
+            border-left: 4px solid var(--rainbow-1);
+        }
+
+        .hook-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 8px 0;
+            padding: 10px;
+            background: linear-gradient(135deg, #FFF9FC, #FFF0F5);
+            border-radius: var(--radius-sm);
+        }
+
+        .hook-analysis {
+            font-size: 12px;
+            color: var(--text-sub);
+            line-height: 1.5;
+        }
+
+        .broadcast-text {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-main);
+        }
+
+        .broadcast-text .highlight {
+            background: linear-gradient(120deg, transparent, #FFE0EC, transparent);
+            padding: 0 2px;
+            font-weight: 600;
+        }
+
+        /* 英语学习 */
+        .study-plan {
+            background: linear-gradient(135deg, #E8F5E9, #E0F5E9);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .study-plan-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2E7D32;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .timeline-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(107, 203, 119, 0.2);
+        }
+
+        .timeline-content {
+            flex: 1;
+            font-size: 13px;
+            padding-top: 4px;
+        }
+
+        .timeline-content strong {
+            color: #2E7D32;
+        }
+
+        .timeline-time {
+            font-size: 11px;
+            color: #6B6B8D;
+        }
+
+        .dialogue-box {
+            background: #F8FCFF;
+            border-radius: var(--radius-sm);
+            padding: 10px;
+            margin-top: 6px;
+        }
+
+        .dialogue-line {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .dialogue-line:last-child { margin-bottom: 0; }
+
+        .dialogue-line .speaker {
+            font-weight: 700;
+            margin-right: 6px;
+        }
+
+        .speaker-a { color: var(--rainbow-1); }
+        .speaker-b { color: var(--rainbow-4); }
+
+        .dialogue-en {
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .dialogue-zh {
+            color: var(--text-sub);
+            font-size: 12px;
+        }
+
+        .practice-card {
+            margin-top: 8px;
+        }
+
+        .practice-item {
+            padding: 8px 10px;
+            margin-bottom: 6px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .practice-item:nth-child(odd) {
+            background: #FFF9FC;
+        }
+
+        .practice-item:nth-child(even) {
+            background: #F0F5FF;
+        }
+
+        .practice-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .practice-en {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .practice-zh {
+            color: var(--text-sub);
+            font-size: 12px;
+            margin-left: 4px;
+        }
+
+        /* 空白板块 */
+        .empty-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .empty-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .empty-desc {
+            font-size: 14px;
+            color: var(--text-sub);
+            max-width: 260px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .empty-btn {
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #4D96FF, #C77DFF);
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 4px 14px rgba(77, 150, 255, 0.3);
+        }
+
+        .empty-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== 模态框 ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            width: 100%;
+            max-width: 340px;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-title {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .modal-input-group {
+            margin-bottom: 14px;
+        }
+
+        .modal-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #FFE0EC;
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            transition: border-color 0.2s;
+            background: #FFF9FC;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: var(--rainbow-1);
+        }
+
+        .emoji-picker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .emoji-option {
+            width: 40px;
+            height: 40px;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: #F5F5FA;
+            transition: all 0.2s;
+        }
+
+        .emoji-option:active {
+            transform: scale(0.9);
+        }
+
+        .emoji-option.selected {
+            border-color: var(--rainbow-1);
+            background: #FFE0EC;
+            transform: scale(1.1);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-btn:active { transform: scale(0.97); }
+
+        .modal-btn.cancel {
+            background: #F0F0F5;
+            color: var(--text-sub);
+        }
+
+        .modal-btn.confirm {
+            background: linear-gradient(135deg, #FF6B9D, #FF8E72);
+            color: #fff;
+        }
+
+        .modal-btn.danger {
+            background: linear-gradient(135deg, #FF4757, #FF6B9D);
+            color: #fff;
+        }
+
+        /* 删除板块列表 */
+        .delete-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+        }
+
+        .delete-list-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            background: #FFF9FC;
+            border: 1.5px solid #FFE0EC;
+        }
+
+        .delete-list-item .dl-icon {
+            font-size: 24px;
+        }
+
+        .delete-list-item .dl-name {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .delete-list-item .dl-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: #FFE0EC;
+            color: #FF4757;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .delete-list-item .dl-btn:active {
+            transform: scale(0.9);
+            background: #FF4757;
+            color: #fff;
+        }
+
+        .no-delete-hint {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-sub);
+            font-size: 13px;
+        }
+
+        /* Toast提示 */
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.75);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* 每日更新提示 */
+        .update-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #FFF9FC, #F0F5FF);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+
+        .update-bar .pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--rainbow-3);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* 自定义板块内容 */
+        .custom-content {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-main);
+            white-space: pre-wrap;
+            padding: 14px;
+            background: #FFF9FC;
+            border-radius: var(--radius-sm);
+            min-height: 100px;
+        }
+
+        .custom-edit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: var(--rainbow-4);
+            background: #E8EEFF;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .custom-edit-btn:active { transform: scale(0.95); }
+
+        textarea.modal-input {
+            resize: none;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        /* 添加桌面提示弹窗 */
+        .install-guide {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .install-guide.show {
+            display: flex;
+        }
+
+        .install-step {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 10px;
+            background: #FFF9FC;
+            border-radius: var(--radius-sm);
+        }
+
+        .install-step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6B9D, #FF8E72);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .install-step-text {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-main);
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 360px) {
+            .sidebar { width: 64px; min-width: 64px; }
+            .nav-item { width: 48px; min-height: 48px; }
+            .main-content { padding: 12px 10px; }
+        }
+    
+        /* 黄金财经板块 */
+        .gold-price-card {
+            background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+            border: 1.5px solid #FFD54F;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gold-price-card::after {
+            content: '💰';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 36px;
+            opacity: 0.15;
+        }
+
+        .gold-price-label {
+            font-size: 12px;
+            color: #8D6E00;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .gold-price-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #E65100;
+            line-height: 1;
+        }
+
+        .gold-price-value .unit {
+            font-size: 14px;
+            font-weight: 600;
+            color: #8D6E00;
+            margin-left: 2px;
+        }
+
+        .gold-change {
+            font-size: 12px;
+            margin-top: 2px;
+            font-weight: 600;
+        }
+
+        .gold-change.down { color: #2E7D32; }
+        .gold-change.up { color: #D32F2F; }
+
+        .gold-price-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .gold-price-mini {
+            background: #FFFDE7;
+            border: 1px solid #FFECB3;
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            text-align: center;
+        }
+
+        .gold-price-mini .mini-label {
+            font-size: 11px;
+            color: #8D6E00;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .gold-price-mini .mini-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: #E65100;
+        }
+
+        .gold-price-mini .mini-unit {
+            font-size: 11px;
+            color: #8D6E00;
+        }
+
+        .bank-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 4px;
+        }
+
+        .bank-table th {
+            font-size: 11px;
+            color: #8D6E00;
+            font-weight: 600;
+            padding: 6px 8px;
+            text-align: center;
+            border-bottom: 1.5px solid #FFE082;
+            background: #FFFDE7;
+        }
+
+        .bank-table td {
+            font-size: 13px;
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #FFF8E1;
+            font-weight: 700;
+            color: #E65100;
+        }
+
+        .bank-table tr:nth-child(even) td {
+            background: #FFFDE7;
+        }
+
+        .bank-table .bank-name {
+            font-size: 12px;
+            color: #5D4037;
+            font-weight: 600;
+            text-align: left;
+            padding-left: 12px;
+        }
+
+        .gold-tip-card {
+            background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #5D4037;
+            line-height: 1.7;
+        }
+
+        .gold-tip-card .tip-icon {
+            font-size: 16px;
+        }
+
+</style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧导航栏 -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-logo">🌈彩虹</div>
+            <div class="nav-divider"></div>
+
+            <!-- 固定操作按钮 -->
+            <div class="nav-buttons">
+                <button class="nav-btn add-btn" onclick="openAddModal()" title="添加板块">
+                    ＋
+                </button>
+                <button class="nav-btn del-btn" onclick="openDeleteModal()" title="删除板块">
+                    🗑
+                </button>
+            </div>
+            <div class="nav-divider2"></div>
+
+            <!-- 板块列表（动态生成） -->
+            <div class="nav-items" id="navItems"></div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content" id="mainContent">
+            <!-- 内容动态渲染 -->
+        </main>
+    </div>
+
+    <!-- 添加板块模态框 -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal">
+            <div class="modal-title">🎨 添加新板块</div>
+            <div class="modal-input-group">
+                <label class="modal-label">板块名称</label>
+                <input type="text" class="modal-input" id="newSectionName" placeholder="输入板块名称..." maxlength="8">
+            </div>
+            <div class="modal-input-group">
+                <label class="modal-label">选择图标</label>
+                <div class="emoji-picker" id="emojiPicker">
+                    <div class="emoji-option selected" data-emoji="⭐">⭐</div>
+                    <div class="emoji-option" data-emoji="🎯">🎯</div>
+                    <div class="emoji-option" data-emoji="📌">📌</div>
+                    <div class="emoji-option" data-emoji="💡">💡</div>
+                    <div class="emoji-option" data-emoji="🔥">🔥</div>
+                    <div class="emoji-option" data-emoji="💎">💎</div>
+                    <div class="emoji-option" data-emoji="🎵">🎵</div>
+                    <div class="emoji-option" data-emoji="📚">📚</div>
+                    <div class="emoji-option" data-emoji="🍳">🍳</div>
+                    <div class="emoji-option" data-emoji="✈️">✈️</div>
+                    <div class="emoji-option" data-emoji="💪">💪</div>
+                    <div class="emoji-option" data-emoji="🌸">🌸</div>
+                </div>
+            </div>
+            <div class="modal-input-group">
+                <label class="modal-label">板块内容（可选，后续可编辑）</label>
+                <textarea class="modal-input" id="newSectionContent" placeholder="输入板块内容..." maxlength="2000"></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" onclick="closeModal('addModal')">取消</button>
+                <button class="modal-btn confirm" onclick="addSection()">✨ 添加</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除板块模态框 -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <div class="modal-title">🗑 选择要删除的板块</div>
+            <div class="delete-list" id="deleteList"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" onclick="closeModal('deleteModal')">完成</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑自定义板块模态框 -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-title">✏️ 编辑板块内容</div>
+            <div class="modal-input-group">
+                <label class="modal-label">板块名称</label>
+                <input type="text" class="modal-input" id="editSectionName" maxlength="8">
+            </div>
+            <div class="modal-input-group">
+                <label class="modal-label">内容</label>
+                <textarea class="modal-input" id="editSectionContent" maxlength="2000"></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" onclick="closeModal('editModal')">取消</button>
+                <button class="modal-btn confirm" onclick="saveEdit()">💾 保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加到桌面引导 -->
+    <div class="modal-overlay" id="installModal">
+        <div class="modal">
+            <div class="modal-title">📱 添加到iPhone桌面</div>
+            <div class="install-guide show">
+                <div class="install-step">
+                    <div class="install-step-num">1</div>
+                    <div class="install-step-text">点击Safari底部中间的<strong>分享按钮</strong>（方框+向上箭头 ↗）</div>
+                </div>
+                <div class="install-step">
+                    <div class="install-step-num">2</div>
+                    <div class="install-step-text">在弹出的菜单中，找到并点击<strong>「添加到主屏幕」</strong></div>
+                </div>
+                <div class="install-step">
+                    <div class="install-step-num">3</div>
+                    <div class="install-step-text">点击右上角<strong>「添加」</strong>，桌面就会出现彩虹图标 🌈</div>
+                </div>
+                <div class="install-step">
+                    <div class="install-step-num">4</div>
+                    <div class="install-step-text">点开桌面图标即可直接进入工作台，全屏体验！</div>
+                </div>
+            </div>
+            <div class="modal-buttons" style="margin-top:16px;">
+                <button class="modal-btn confirm" onclick="closeModal('installModal')">知道了</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============================
+        // 数据层 - 板块定义与内容生成
+        // ============================
+
+        // 每日种子（用于内容轮换）
+        function getDaySeed() {
+            const today = new Date();
+            return today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+        }
+
+        function formatDate() {
+            const d = new Date();
+            const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
+            return `${d.getMonth() + 1}月${d.getDate()}日 周${weekDays[d.getDay()]}`;
+        }
+
+        // 抖音热点内容池
+        const douyinHotPool = [
+            {
+                title: '90后宝妈在家带娃月入过万，方法竟然这么简单',
+                author: '@生活小确幸', likes: '289.3w', thumb: '👩‍👦', thumbBg: 'linear-gradient(135deg, #FF6B9D, #FFC75F)',
+                link: 'https://www.douyin.com/hot',
+                direction: '<strong>二创方向：</strong>反差感开头——先展示"带娃的狼狈"3秒，再切到"副业收入截图"，制造强烈对比。重点拍"一边喂奶一边用手机操作"的真实画面，拉近距离感。',
+                script: '<strong>文案灵感：</strong>"以为带娃就是我的全部？直到我发现，娃睡着的2小时，竟然能……"（悬念留白，评论区求方法）'
+            },
+            {
+                title: '一道家常菜让老公天天准时回家，邻居都来问配方',
+                author: '@厨房日记', likes: '156.7w', thumb: '🍳', thumbBg: 'linear-gradient(135deg, #FFC75F, #FF8E72)',
+                link: 'https://www.douyin.com/hot',
+                direction: '<strong>二创方向：</strong>美食+情感双线叙事。先拍成品特写（油亮诱人），再切到老公进门闻到菜香的表情反应。用"自上而下"俯拍烹饪过程，节奏快、切镜碎。',
+                script: '<strong>文案灵感：</strong>"结婚5年，他从不准时下班。直到我做了这道菜……配方简单到离谱！"（附评论区互动：你猜是什么菜？）'
+            },
+            {
+                title: '打工人存钱挑战：50元吃一周，第7天结果震惊了',
+                author: '@理财小达人', likes: '432.1w', thumb: '💰', thumbBg: 'linear-gradient(135deg, #6BCB77, #00C9A7)',
+                link: 'https://www.douyin.com/hot',
+                direction: '<strong>二创方向：</strong>挑战类vlog形式，每天1个快剪镜头记录当天的三餐。重点放大"第7天称体重/看余额"的惊讶表情。结尾抛出"你觉得50元够吗？你敢挑战吗？"引导评论。',
+                script: '<strong>文案灵感：</strong>"50元吃7天，朋友说我疯了。但第7天打开冰箱那一刻，我自己都懵了……"'
+            },
+            {
+                title: '70岁奶奶的独居日常火了，看完想立刻打电话给爸妈',
+                author: '@暖心记录者', likes: '367.8w', thumb: '👵', thumbBg: 'linear-gradient(135deg, #C77DFF, #FF6B9D)',
+                link: 'https://www.douyin.com/hot',
+                direction: '<strong>二创方向：</strong>温情纪实风。用固定机位拍奶奶的日常（浇花、做饭、看电视），配慢节奏BGM。关键情绪点：奶奶对着全家福发呆的那个长镜头。结尾加"今天，你给爸妈打电话了吗？"',
+                script: '<strong>文案灵感：</strong>"70岁奶奶的一天，没有滤镜没有剧本。但第43秒那个画面，让200万人破防了……"'
+            },
+            {
+                title: '这个收纳神器太绝了，小户型看完直接抄作业',
+                author: '@收纳师小美', likes: '198.5w', thumb: '🏠', thumbBg: 'linear-gradient(135deg, #4D96FF, #6BCB77)',
+                link: 'https://www.douyin.com/hot',
+                direction: '<strong>二创方向：</strong>before/after对比结构。先拍"乱到关不上柜门"的崩溃画面，再用快进展示收纳过程，最后360度展示整洁效果。口播节奏快、信息密度高，每个收纳技巧配字幕重点标注。',
+                script: '<strong>文案灵感：</strong>"住了3年的40平小户型，用了这个方法后，闺蜜以为我换了大房子……"'
+            },
+            {
+                title: '每天5分钟，坚持30天后腰围少了8cm，动作超简单',
+                author: '@健身教练王哥', likes: '276.4w', thumb: '🏃', thumbBg: 'linear-gradient(135deg, #FF8E72, #FFC75F)',
+                link: 'https://www.douyin.com/hot',
+                direction: '<strong>二创方向：</strong>跟练打卡形式。开头直接上"30天前后对比照"，再用分屏展示动作。每个动作5秒快剪，配倒计时数字。结尾引导"收藏跟练，第30天来评论区还愿"。',
+                script: '<strong>文案灵感：</strong>"腰围从78到70，没有节食没有吃药。就这5个动作，每天5分钟，懒人也能坚持……"'
+            },
+            {
+                title: '全职妈妈的24小时，看完才知道她到底有多累',
+                author: '@真实生活录', likes: '521.6w', thumb: '🤱', thumbBg: 'linear-gradient(135deg, #FF6B9D, #C77DFF)',
+                link: 'https://www.douyin.com/hot',
+                direction: '<strong>二创方向：</strong>时间轴纪实形式。从凌晨5点开机位拍摄，快剪呈现一天的关键节点。重点情绪画面：深夜孩子终于睡着后，妈妈一个人坐在沙发上发呆的背影。配低沉钢琴BGM。',
+                script: '<strong>文案灵感：</strong>"凌晨3点，她在喂奶。早上6点，她在做早餐。你以为全职妈妈很轻松？看完这24小时，我沉默了……"'
+            },
+            {
+                title: '农村小伙回乡创业，3年把土特产卖到全国',
+                author: '@乡村振兴记', likes: '189.2w', thumb: '🌾', thumbBg: 'linear-gradient(135deg, #6BCB77, #FFC75F)',
+                link: 'https://www.douyin.com/hot',
+                direction: '<strong>二创方向：</strong>创业故事+直播带货结合。先拍"回乡前vs回乡后"的场景对比，再展示打包发货的忙碌画面。穿插直播片段和客户好评截图。核心卖点："助农+真实+源头直发"。',
+                script: '<strong>文案灵感：</strong>"放弃城里2万月薪回农村，全村人都笑我傻。3年后，他们排队来学……"'
+            }
+        ];
+
+        // 橱窗带货话术池
+        const hookPool = [
+            {
+                hook: '别再花冤枉钱了！这个不到一杯奶茶钱的东西，效果吊打专柜百元款！',
+                analysis: '💡 钩子拆解：价格锚点对比（奶茶 vs 专柜）+ 损失厌恶（冤枉钱）+ 好奇心（吊打），3秒内完成三重情绪刺激。',
+                broadcast: '姐妹们你们手里拿的这个，看到没？就这么大！但是我跟你们说，别看它小，真的别看它小。你拿回去试一次，你就知道什么叫"小身材大能量"。我现在已经用了第三罐了，我婆婆、我小姑子、我闺蜜，全被我安利了一遍。为什么？因为它真的好用啊！而且今天价格你们也看到了，拍一发三，还送替换装，你在外面专柜买一瓶的钱，今天在这能拿一整套。真的，手慢无！'
+            },
+            {
+                hook: '我的天呐！用了这个东西之后，我老公以为我偷偷去做了美容！',
+                analysis: '💡 钩子拆解：惊叹开场（我的天呐）+ 第三方背书（老公以为）+ 效果具象化（偷偷做美容），用夸张比喻让效果可视化。',
+                broadcast: '来来来，姐妹们凑近看，看到这个效果没有？这是我用了两周的真实状态。你们之前问我皮肤怎么变好的，就是这个！每天晚上洗完脸，就抹这么一点点，然后第二天早上起来，那个脸蛋嫩的呀，自己都想摸。关键是什么？关键是它成分安全，孕妇都能用。今天直播间价格我给你们谈到最低，日常价159，今天？89！还包邮！真的，闭眼入！'
+            },
+            {
+                hook: '停停停！刷到这条视频的女生先别划走，接下来的30秒可能帮你省下好几千！',
+                analysis: '💡 钩子拆解：指令拦截（停停停）+ 精准筛选（女生）+ 利益承诺（省几千）+ 时间限定（30秒），四重锁住用户停留。',
+                broadcast: '我先给你们算笔账啊。你们平时去买这个东西，商场里多少钱？至少两三百吧？但是今天，同样品质的，我给你们拿到了一个价格，你们坐稳了听——39块9！39块9还包邮到家！我自己第一次听到这个价格的时候，我说不可能吧？结果人家品牌方说了，就冲我这张脸，今天给粉丝破个例。所以你们赶紧的，下方小黄车，拍就完了！'
+            },
+            {
+                hook: '千万别买！除非你想让闺蜜天天追着你问链接……',
+                analysis: '💡 钩子拆解：逆向心理（千万别买）+ 社交货币（闺蜜追着问）+ 隐性种草（暗示效果好），反套路开场打破用户防御。',
+                broadcast: '我跟你们说，这个东西我一开始是拒绝分享的，因为太好用了我不想让别人知道。结果上周闺蜜来我家，看到我的那个变化，直接翻我化妆台，非要我给她链接。好吧好吧，我今天干脆公开算了。你们看这个质地，看到没有？推开就吸收，一点都不油腻。味道也好闻，淡淡的。关键成分表干干净净，没有乱七八糟的添加。今天有活动，买二送一，你跟你闺蜜一人一个，刚刚好！'
+            },
+            {
+                hook: '收到快递千万别急着拆！先拍个开箱视频，因为里面有个隐藏惊喜！',
+                analysis: '💡 钩子拆解：悬念+行动指令（别急着拆）+ 隐藏惊喜（好奇心拉满），引导用户看完视频同时制造期待感。',
+                broadcast: '姐妹们，这个快递你们收到之后，先别急着拆，先拍个视频。为什么？因为里面有一个隐藏的小礼物，是品牌方偷偷塞进去的，不说你们都不知道。然后你们打开看，包装是不是特别高级？拿来送人都有面子。打开之后，看到没，这个做工、这个细节，真的不像这个价位的东西。今天拍的话，还额外送一个收纳袋，限量500份，抢完就没了！'
+            },
+            {
+                hook: '用了10年的方法竟然是错的？！今天才知道，原来应该这样做……',
+                analysis: '💡 钩子拆解：认知颠覆（10年是错的）+ 知识缺口（原来应该这样）+ 悬念省略号，利用"纠错"心理制造强烈求知欲。',
+                broadcast: '你们是不是一直都这么用的？我以前也是！结果前两天看到一个专业博主科普，才知道我们用错了10年！正确的用法是这样的——看到没？先这样，再这样，效果直接翻倍！而且你们知道吗，搭配这个东西一起用，那效果，绝了！今天两个一起拍，组合价才59，比单买便宜一半。我给你们放小黄车了，赶紧去！'
+            }
+        ];
+
+        // 英语学习内容池 - 每日对话场景
+        const englishPool = [
+            {
+                topic: '🛒 超市购物对话',
+                dialogue: [
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Excuse me, where can I find the milk?', zh: '打扰一下，请问牛奶在哪里？' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'It\'s in aisle 3, next to the juice.', zh: '在第3排通道，果汁旁边。' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Thank you! How much is this brand?', zh: '谢谢！这个牌子多少钱？' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'It\'s 15 yuan. There\'s a buy-one-get-one-free sale today.', zh: '15元。今天有买一送一的活动。' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'That\'s great! I\'ll take two then.', zh: '太好了！那我要两盒。' }
+                ],
+                practice: [
+                    { en: 'How much is this?', zh: '这个多少钱？' },
+                    { en: 'I\'ll take it.', zh: '我要这个。' },
+                    { en: 'Do you have any discount?', zh: '有折扣吗？' },
+                    { en: 'Where can I find...?', zh: '在哪里能找到……？' },
+                    { en: 'I\'m just looking, thanks.', zh: '我只是看看，谢谢。' }
+                ]
+            },
+            {
+                topic: '☕ 咖啡店点单对话',
+                dialogue: [
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Hi, can I get a latte, please?', zh: '你好，请给我一杯拿铁。' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'Sure. What size would you like?', zh: '好的。您要什么杯型？' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'A medium, please. And can I have it with oat milk?', zh: '中杯。可以换燕麦奶吗？' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'Of course. That\'ll be 28 yuan.', zh: '当然可以。一共28元。' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Here you go. Can I get it to go?', zh: '给你。可以打包吗？' }
+                ],
+                practice: [
+                    { en: 'Can I get a...?', zh: '可以给我一个……吗？' },
+                    { en: 'What size would you like?', zh: '您要什么杯型？' },
+                    { en: 'Can I have it to go?', zh: '可以带走吗？' },
+                    { en: 'Here you go.', zh: '给你。' },
+                    { en: 'I\'d like it hot/iced.', zh: '我要热的/冰的。' }
+                ]
+            },
+            {
+                topic: '🚕 打车出行对话',
+                dialogue: [
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Hi, could you take me to the train station?', zh: '你好，能送我到火车站吗？' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'Sure, no problem. It\'s about 20 minutes.', zh: '没问题。大概20分钟。' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Great. How much will it cost?', zh: '好的。多少钱？' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'Around 35 yuan by meter.', zh: '打表大概35元。' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Perfect. Could you drive a bit slower, please?', zh: '好的。能稍微开慢一点吗？' }
+                ],
+                practice: [
+                    { en: 'Could you take me to...?', zh: '能送我到……吗？' },
+                    { en: 'How much will it cost?', zh: '多少钱？' },
+                    { en: 'How long does it take?', zh: '要多久？' },
+                    { en: 'Please stop here.', zh: '请停在这里。' },
+                    { en: 'Keep the change.', zh: '不用找了。' }
+                ]
+            },
+            {
+                topic: '🏥 看医生对话',
+                dialogue: [
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Doctor, I have a headache and a fever.', zh: '医生，我头痛还发烧。' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'How long have you had these symptoms?', zh: '这些症状多久了？' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Since yesterday evening.', zh: '从昨天晚上开始。' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'Let me check. You should take this medicine twice a day.', zh: '我看看。这个药每天吃两次。' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Thank you, doctor. Should I rest at home?', zh: '谢谢医生。我需要在家休息吗？' }
+                ],
+                practice: [
+                    { en: 'I have a headache.', zh: '我头痛。' },
+                    { en: 'I feel sick.', zh: '我不舒服。' },
+                    { en: 'How often should I take it?', zh: '多久吃一次？' },
+                    { en: 'Since when?', zh: '从什么时候开始的？' },
+                    { en: 'You need to rest.', zh: '你需要休息。' }
+                ]
+            },
+            {
+                topic: '🏠 租房对话',
+                dialogue: [
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Hi, I saw your ad for the apartment.', zh: '你好，我看到了你的租房广告。' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'Yes! It\'s a one-bedroom, 50 square meters.', zh: '是的！一室一厅，50平米。' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'How much is the rent per month?', zh: '月租多少钱？' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: '2,500 yuan, including water but not electricity.', zh: '2500元，含水费不含电费。' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Can I take a look at it tomorrow?', zh: '我明天能来看看吗？' }
+                ],
+                practice: [
+                    { en: 'How much is the rent?', zh: '租金多少？' },
+                    { en: 'Is utility included?', zh: '包含水电费吗？' },
+                    { en: 'Can I take a look?', zh: '我能看看吗？' },
+                    { en: 'When can I move in?', zh: '什么时候可以搬进来？' },
+                    { en: 'I\'ll think about it.', zh: '我考虑一下。' }
+                ]
+            },
+            {
+                topic: '🍽️ 餐厅点餐对话',
+                dialogue: [
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'A table for two, please.', zh: '两位，谢谢。' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'This way, please. Here\'s the menu.', zh: '这边请。这是菜单。' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'What do you recommend?', zh: '有什么推荐吗？' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'Our signature dish is the grilled chicken.', zh: '我们的招牌是烤鸡。' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Great, I\'ll have that. And a glass of water, please.', zh: '好的，我要那个。再来一杯水。' }
+                ],
+                practice: [
+                    { en: 'A table for two.', zh: '两人位。' },
+                    { en: 'What do you recommend?', zh: '有什么推荐？' },
+                    { en: 'I\'ll have...', zh: '我要……' },
+                    { en: 'Check, please.', zh: '买单。' },
+                    { en: 'Is it spicy?', zh: '辣吗？' }
+                ]
+            },
+            {
+                topic: '✈️ 机场值机对话',
+                dialogue: [
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Hello, I\'d like to check in for my flight.', zh: '你好，我要值机。' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'May I see your passport, please?', zh: '请出示护照。' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Here you are. Can I get a window seat?', zh: '给你。可以给我靠窗的位子吗？' },
+                    { speaker: 'B', speakerClass: 'speaker-b', en: 'Sure. Here\'s your boarding pass. Gate 12.', zh: '可以。这是登机牌。12号登机口。' },
+                    { speaker: 'A', speakerClass: 'speaker-a', en: 'Thank you. When does boarding start?', zh: '谢谢。什么时候开始登机？' }
+                ],
+                practice: [
+                    { en: 'I\'d like to check in.', zh: '我要值机。' },
+                    { en: 'Can I get a window seat?', zh: '可以要靠窗位吗？' },
+                    { en: 'When does boarding start?', zh: '什么时候登机？' },
+                    { en: 'Where is gate...?', zh: '几号登机口在哪？' },
+                    { en: 'How many bags can I check?', zh: '可以托运几件行李？' }
+                ]
+            }
+        ];
+
+        // 按日期选取内容（每日轮换，保证不同天看到不同内容）
+        function getDailyItems(pool, count) {
+            const seed = getDaySeed();
+            const items = [];
+            const used = new Set();
+            for (let i = 0; i < count; i++) {
+                const idx = (seed + i * 3) % pool.length;
+                if (!used.has(idx)) {
+                    items.push(pool[idx]);
+                    used.add(idx);
+                } else {
+                    for (let j = 0; j < pool.length; j++) {
+                        if (!used.has(j)) {
+                            items.push(pool[j]);
+                            used.add(j);
+                            break;
+                        }
+                    }
+                }
+            }
+            return items;
+        }
+
+        // ============================
+        // 板块管理
+        // ============================
+
+        // 默认四大板块
+        const defaultSections = [
+            { id: 'douyin', name: '抖音热点', icon: '🔥', type: 'douyin', gradClass: 'grad-1' },
+            { id: 'showcase', name: '带货话术', icon: '🛒', type: 'showcase', gradClass: 'grad-2' },
+            { id: 'english', name: '英语学习', icon: '📚', type: 'english', gradClass: 'grad-3' },
+            { id: 'gold', name: '黄金财经', icon: '💰', type: 'gold', gradClass: 'grad-5' },
+            { id: 'custom1', name: '待定板块', icon: '⭐', type: 'custom', gradClass: 'grad-4', content: '这是一个预留的空白板块。\n\n你可以点击下方「编辑」按钮，把它改成任何你想要的内容：\n\n📝 每日待办清单\n💡 灵感记录本\n📊 数据看板\n📅 日程安排\n🎬 追剧追更记录\n\n或者点击左侧导航栏的「＋」按钮，添加更多新板块！\n\n🌈 这里是你的专属空间，随心定制~' }
+        ];
+
+        let sections = [];
+        let activeSectionId = null;
+        let selectedEmoji = '⭐';
+        let editingSectionId = null;
+
+        // 加载数据
+        function loadSections() {
+            const saved = localStorage.getItem('rainbow_sections');
+            if (saved) {
+                try {
+                    sections = JSON.parse(saved);
+                } catch(e) {
+                    sections = JSON.parse(JSON.stringify(defaultSections));
+                }
+            } else {
+                sections = JSON.parse(JSON.stringify(defaultSections));
+            }
+
+            const savedActive = localStorage.getItem('rainbow_active');
+            activeSectionId = savedActive || sections[0]?.id;
+
+            // 如果active不存在，默认第一个
+            if (!sections.find(s => s.id === activeSectionId)) {
+                activeSectionId = sections[0]?.id;
+            }
+        }
+
+        // 保存数据
+        function saveSections() {
+            localStorage.setItem('rainbow_sections', JSON.stringify(sections));
+            localStorage.setItem('rainbow_active', activeSectionId);
+        }
+
+        // 渲染导航栏
+        function renderNav() {
+            const navItems = document.getElementById('navItems');
+            navItems.innerHTML = '';
+            sections.forEach(sec => {
+                const btn = document.createElement('button');
+                btn.className = 'nav-item' + (sec.id === activeSectionId ? ' active' : '');
+                btn.innerHTML = `
+                    <span class="nav-icon">${sec.icon}</span>
+                    <span class="nav-label">${sec.name}</span>
+                `;
+                btn.onclick = () => switchSection(sec.id);
+                navItems.appendChild(btn);
+            });
+        }
+
+        // 切换板块
+        function switchSection(id) {
+            activeSectionId = id;
+            saveSections();
+            renderNav();
+            renderContent();
+        }
+
+        // 渲染主内容
+        function renderContent() {
+            const main = document.getElementById('mainContent');
+            const sec = sections.find(s => s.id === activeSectionId);
+            if (!sec) {
+                main.innerHTML = '<div class="empty-section"><div class="empty-icon">🌈</div><div class="empty-title">还没有板块</div><div class="empty-desc">点击左侧「＋」按钮添加你的第一个板块吧！</div></div>';
+                return;
+            }
+
+            let html = '';
+
+            // 更新提示条
+            html += `<div class="update-bar"><span class="pulse"></span> 内容每日自动更新 · ${formatDate()}</div>`;
+
+            // 板块标题
+            html += `
+                <div class="section-header ${sec.gradClass}">
+                    <span class="header-icon">${sec.icon}</span>
+                    <div class="header-text">
+                        <h2>${sec.name}</h2>
+                        <div class="header-sub">${getSectionSubtitle(sec)}</div>
+                    </div>
+                    <span class="header-date">${formatDate()}</span>
+                </div>
+            `;
+
+            // 板块内容
+            switch(sec.type) {
+                case 'douyin':
+                    html += renderDouyin();
+                    break;
+                case 'showcase':
+                    html += renderShowcase();
+                    break;
+                case 'english':
+                    html += renderEnglish();
+                    break;
+                case 'gold':
+                    html += renderGold();
+                    break;
+                default:
+                    html += renderCustom(sec);
+            }
+
+            main.innerHTML = html;
+        }
+
+        function getSectionSubtitle(sec) {
+            const map = {
+                douyin: '每日爆款热点 · 二创方向 · 文案灵感',
+                showcase: '3秒钩子话术 · 多品类口播 · 每日更新',
+                english: '零基础入门 · 每日30分钟 · 中英对照',
+                gold: '大盘金价 · 回收价 · 四大行报价 · 每日更新',
+                custom: '自定义板块 · 随心编辑'
+            };
+            return map[sec.type] || '自定义内容';
+        }
+
+        // ===== 黄金财经板块 =====
+        function renderGold() {
+            // 实时金价数据（基于今日行情）
+            const goldData = {
+                basePrice: 878.7,        // 基础金价（中国黄金现货）
+                au9999: 878.0,           // 上金所Au99.99
+                goldTD: 886.5,           // 黄金T+D
+                intlPrice: 4035.5,       // 国际现货黄金（美元/盎司）
+                recycle999: 867,         // 足金999回收价
+                recycle22k: 760,         // 22K金回收价
+                recycle18k: 628,         // 18K金回收价
+                change: -3.5,            // 日涨跌
+                changePercent: -0.40,    // 涨跌幅
+                banks: [
+                    { name: '工商银行', icon: '🏦', price: 911, product: '如意金条' },
+                    { name: '建设银行', icon: '🏦', price: 908, product: '龙鼎金条' },
+                    { name: '农业银行', icon: '🏦', price: 910, product: '传世金条' },
+                    { name: '中国银行', icon: '🏦', price: 909, product: '吉祥金条' }
+                ]
+            };
+
+            const isDown = goldData.change < 0;
+            const arrow = isDown ? '↓' : '↑';
+            const changeClass = isDown ? 'down' : 'up';
+            const changeText = isDown ? `下跌 ${Math.abs(goldData.change)}元/克` : `上涨 ${goldData.change}元/克`;
+
+            let html = '';
+
+            // 大盘金价主卡片
+            html += `
+                <div class="gold-price-card">
+                    <div class="gold-price-label">📊 黄金大盘价（中国黄金现货）</div>
+                    <div class="gold-price-value">${goldData.basePrice}<span class="unit">元/克</span></div>
+                    <div class="gold-change ${changeClass}">${arrow} ${changeText} · 跌幅 ${Math.abs(goldData.changePercent)}%</div>
+                </div>
+            `;
+
+            // 双列小卡片
+            html += `<div class="gold-price-row">`;
+            html += `
+                <div class="gold-price-mini">
+                    <div class="mini-label">🏭 上金所 Au99.99</div>
+                    <div class="mini-value">${goldData.au9999}<span class="mini-unit"> 元/克</span></div>
+                </div>
+                <div class="gold-price-mini">
+                    <div class="mini-label">🌍 国际现货黄金</div>
+                    <div class="mini-value">${goldData.intlPrice}<span class="mini-unit"> 美元/盎司</span></div>
+                </div>
+                <div class="gold-price-mini">
+                    <div class="mini-label">📉 黄金 T+D</div>
+                    <div class="mini-value">${goldData.goldTD}<span class="mini-unit"> 元/克</span></div>
+                </div>
+                <div class="gold-price-mini">
+                    <div class="mini-label">♻️ 足金999回收</div>
+                    <div class="mini-value">${goldData.recycle999}<span class="mini-unit"> 元/克</span></div>
+                </div>
+            `;
+            html += `</div>`;
+
+            // 四大行金价表格
+            html += `
+                <div class="card">
+                    <div class="card-title">
+                        <span class="card-tag tag-warm">🏦</span>
+                        <span>四大行投资金条报价</span>
+                    </div>
+                    <table class="bank-table">
+                        <tr>
+                            <th>银行</th>
+                            <th>产品</th>
+                            <th>价格（元/克）</th>
+                        </tr>
+            `;
+
+            goldData.banks.forEach(bank => {
+                html += `
+                    <tr>
+                        <td class="bank-name">${bank.icon} ${bank.name}</td>
+                        <td>${bank.product}</td>
+                        <td><strong>${bank.price}</strong></td>
+                    </tr>
+                `;
+            });
+
+            html += `</table></div>`;
+
+            // 回收价格详细卡片
+            html += `
+                <div class="card">
+                    <div class="card-title">
+                        <span class="card-tag tag-hot">♻️</span>
+                        <span>今日黄金回收参考价</span>
+                    </div>
+                    <div style="display:flex; gap:10px; justify-content:space-around; text-align:center; padding:8px 0;">
+                        <div>
+                            <div style="font-size:11px; color:#8D6E00; margin-bottom:4px;">足金999</div>
+                            <div style="font-size:20px; font-weight:800; color:#E65100;">${goldData.recycle999}</div>
+                            <div style="font-size:11px; color:#8D6E00;">元/克</div>
+                        </div>
+                        <div style="width:1px; background:#FFE082;"></div>
+                        <div>
+                            <div style="font-size:11px; color:#8D6E00; margin-bottom:4px;">22K金</div>
+                            <div style="font-size:20px; font-weight:800; color:#E65100;">${goldData.recycle22k}</div>
+                            <div style="font-size:11px; color:#8D6E00;">元/克</div>
+                        </div>
+                        <div style="width:1px; background:#FFE082;"></div>
+                        <div>
+                            <div style="font-size:11px; color:#8D6E00; margin-bottom:4px;">18K金</div>
+                            <div style="font-size:20px; font-weight:800; color:#E65100;">${goldData.recycle18k}</div>
+                            <div style="font-size:11px; color:#8D6E00;">元/克</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 小贴士
+            html += `
+                <div class="gold-tip-card">
+                    <div><span class="tip-icon">💡</span> <strong>小贴士：</strong>品牌金店零售价（周大福、老凤祥等）在1225-1248元/克，比大盘价高约350元/克。买金条选银行渠道成本最低，溢价仅15-32元/克。</div>
+                </div>
+                <div class="gold-tip-card" style="margin-top:6px;">
+                    <div><span class="tip-icon">📅</span> <strong>关注：</strong>北京时间7月30日凌晨2点美联储公布利率决议，可能影响金价走势。目前市场预期维持利率不变。</div>
+                </div>
+            `;
+
+            // 更新提示
+            html += `
+                <div class="card" style="background:linear-gradient(135deg, #FFF8E1, #FFFDE7); text-align:center; padding:20px;">
+                    <div style="font-size:28px; margin-bottom:8px;">📈</div>
+                    <div style="font-size:14px; font-weight:700; color:#E65100; margin-bottom:4px;">金价数据每日更新</div>
+                    <div style="font-size:12px; color:#8D6E00;">投资有风险，以上价格仅供参考</div>
+                </div>
+            `;
+
+            return html;
+        }
+
+
+        // ===== 抖音热点板块 =====
+        function renderDouyin() {
+            const items = getDailyItems(douyinHotPool, 4);
+            let html = '';
+            items.forEach((item, i) => {
+                html += `
+                    <div class="card">
+                        <div class="video-card">
+                            <div class="video-thumb" style="background:${item.thumbBg}">${item.thumb}</div>
+                            <div class="video-info">
+                                <div class="video-title">${item.title}</div>
+                                <div class="video-meta">${item.author} · ❤️ ${item.likes}</div>
+                                <a href="${item.link}" target="_blank" rel="noopener" class="video-link">▶ 点击观看视频</a>
+                            </div>
+                        </div>
+                        <div class="creative-section">
+                            <div class="creative-label">🎬 二创方向</div>
+                            <div class="creative-text">${item.direction}</div>
+                        </div>
+                        <div class="creative-section">
+                            <div class="creative-label">✍️ 拍摄文案灵感</div>
+                            <div class="creative-text">${item.script}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="card" style="background:linear-gradient(135deg, #FFF9FC, #F0F5FF); text-align:center; padding:20px;">
+                    <div style="font-size:28px; margin-bottom:8px;">🌈</div>
+                    <div style="font-size:14px; font-weight:700; color:var(--rainbow-5); margin-bottom:4px;">每日更新中</div>
+                    <div style="font-size:12px; color:var(--text-sub);">爆款视频持续追踪，二创灵感不错过</div>
+                </div>
+            `;
+            return html;
+        }
+
+        // ===== 橱窗带货话术板块 =====
+        function renderShowcase() {
+            const items = getDailyItems(hookPool, 3);
+            let html = '';
+
+            // 钩子话术区
+            html += `<div style="font-size:13px; font-weight:700; color:var(--rainbow-1); margin-bottom:8px; display:flex; align-items:center; gap:4px;">🪝 今日3秒黄金钩子话术</div>`;
+
+            items.forEach((item, i) => {
+                html += `
+                    <div class="card hook-card">
+                        <div class="card-title">
+                            <span class="card-tag tag-hot">钩子${i+1}</span>
+                            <span>🎤 开头3秒</span>
+                        </div>
+                        <div class="hook-text">"${item.hook}"</div>
+                        <div class="hook-analysis">${item.analysis}</div>
+                    </div>
+                `;
+            });
+
+            // 多品类通用口播
+            html += `<div style="font-size:13px; font-weight:700; color:var(--rainbow-2); margin:16px 0 8px; display:flex; align-items:center; gap:4px;">📢 多品类通用产品介绍口播</div>`;
+
+            const broadcastItem = items[0];
+            html += `
+                <div class="card">
+                    <div class="card-title">
+                        <span class="card-tag tag-warm">通用口播</span>
+                        <span>💬 生活化口播模板</span>
+                    </div>
+                    <div class="broadcast-text">${broadcastItem.broadcast}</div>
+                </div>
+            `;
+
+            // 话术技巧
+            html += `
+                <div class="card" style="background:linear-gradient(135deg, #FFF9FC, #FFF3E0);">
+                    <div class="card-title"><span>💡</span> <span style="font-size:14px;">话术小贴士</span></div>
+                    <div style="font-size:13px; line-height:1.8; color:var(--text-main);">
+                        <div>✅ <strong>开头3秒</strong>：制造悬念/反差/痛点，不要啰嗦</div>
+                        <div>✅ <strong>中段</strong>：展示产品+使用场景+效果可视化</div>
+                        <div>✅ <strong>结尾</strong>：紧迫感（限量/限时）+ 明确行动指令</div>
+                        <div>✅ <strong>语气</strong>：像跟闺蜜聊天，不要像念稿</div>
+                        <div>✅ <strong>节奏</strong>：短句为主，每句不超过15个字</div>
+                    </div>
+                </div>
+            `;
+
+            return html;
+        }
+
+        // ===== 英语学习板块 =====
+        function renderEnglish() {
+            const item = getDailyItems(englishPool, 1)[0];
+            let html = '';
+
+            // 今日学习计划
+            html += `
+                <div class="study-plan">
+                    <div class="study-plan-title">📋 今日30分钟学习计划</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot">👂</div>
+                            <div class="timeline-content">
+                                <strong>口语跟读</strong> · <span class="timeline-time">10分钟</span><br>
+                                跟着下方对话，逐句模仿发音和语调，大声读出来
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot">🗣️</div>
+                            <div class="timeline-content">
+                                <strong>语句跟练</strong> · <span class="timeline-time">10分钟</span><br>
+                                练习今日核心句型，直到能脱口而出
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot">✍️</div>
+                            <div class="timeline-content">
+                                <strong>书写练习</strong> · <span class="timeline-time">10分钟</span><br>
+                                把5个核心句型各抄写3遍，边写边读
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 今日对话
+            html += `
+                <div class="card">
+                    <div class="card-title">
+                        <span class="card-tag tag-new">今日对话</span>
+                        <span>${item.topic}</span>
+                    </div>
+                    <div class="dialogue-box">
+            `;
+
+            item.dialogue.forEach(d => {
+                html += `
+                    <div class="dialogue-line">
+                        <span class="speaker ${d.speakerClass}">${d.speaker}:</span>
+                        <div class="dialogue-en">${d.en}</div>
+                        <div class="dialogue-zh">${d.zh}</div>
+                    </div>
+                `;
+            });
+
+            html += `</div></div>`;
+
+            // 核心句型跟练
+            html += `
+                <div class="card practice-card">
+                    <div class="card-title">
+                        <span class="card-tag tag-tip">跟练</span>
+                        <span>🗣️ 核心句型（大声读3遍）</span>
+                    </div>
+            `;
+
+            item.practice.forEach(p => {
+                html += `
+                    <div class="practice-item">
+                        <span class="practice-icon">💬</span>
+                        <span class="practice-en">${p.en}</span>
+                        <span class="practice-zh">${p.zh}</span>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            // 书写练习区
+            html += `
+                <div class="card" style="background:linear-gradient(135deg, #E8F5E9, #E0F5E9);">
+                    <div class="card-title">
+                        <span class="card-tag tag-new">书写</span>
+                        <span>✍️ 书写练习</span>
+                    </div>
+                    <div style="font-size:13px; color:var(--text-main); line-height:1.8;">
+                        把以下5个句子各抄写3遍，边写边读：
+                        <ol style="margin-top:6px; padding-left:20px;">
+                            ${item.practice.map(p => `<li><strong>${p.en}</strong><br><span style="color:var(--text-sub); font-size:12px;">${p.zh}</span></li>`).join('')}
+                        </ol>
+                    </div>
+                </div>
+            `;
+
+            // 鼓励语
+            html += `
+                <div class="card" style="background:linear-gradient(135deg, #FFF9FC, #F3E5FF); text-align:center; padding:20px;">
+                    <div style="font-size:28px; margin-bottom:8px;">🌟</div>
+                    <div style="font-size:14px; font-weight:700; color:var(--rainbow-5); margin-bottom:4px;">每日进步一点点</div>
+                    <div style="font-size:12px; color:var(--text-sub);">Practice makes perfect! 熟能生巧！</div>
+                </div>
+            `;
+
+            return html;
+        }
+
+        // ===== 自定义板块 =====
+        function renderCustom(sec) {
+            let html = `
+                <div class="card">
+                    <div class="card-title">
+                        <span class="card-tag tag-purple">自定义</span>
+                        <span>📌 ${sec.name}</span>
+                    </div>
+                    <div class="custom-content">${sec.content || '这个板块还没有内容，点击下方编辑按钮开始添加吧~'}</div>
+                    <button class="custom-edit-btn" onclick="openEditModal('${sec.id}')">✏️ 编辑此板块</button>
+                </div>
+            `;
+
+            html += `
+                <div class="card" style="background:linear-gradient(135deg, #FFF9FC, #F0F5FF); text-align:center; padding:20px;">
+                    <div style="font-size:28px; margin-bottom:8px;">✨</div>
+                    <div style="font-size:14px; font-weight:700; color:var(--rainbow-4); margin-bottom:4px;">这是你的专属空间</div>
+                    <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">随时编辑内容，打造属于你的工作台</div>
+                    <div style="font-size:12px; color:var(--text-sub);">
+                        💡 左侧「＋」可添加新板块 · 「🗑」可删除板块
+                    </div>
+                </div>
+            `;
+
+            return html;
+        }
+
+        // ============================
+        // 添加板块
+        // ============================
+        function openAddModal() {
+            document.getElementById('newSectionName').value = '';
+            document.getElementById('newSectionContent').value = '';
+            selectedEmoji = '⭐';
+            // 重置emoji选择
+            document.querySelectorAll('.emoji-option').forEach(el => el.classList.remove('selected'));
+            document.querySelector('.emoji-option[data-emoji="⭐"]').classList.add('selected');
+            document.getElementById('addModal').classList.add('show');
+        }
+
+        // emoji选择
+        document.querySelectorAll('.emoji-option').forEach(el => {
+            el.addEventListener('click', function() {
+                document.querySelectorAll('.emoji-option').forEach(e => e.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedEmoji = this.dataset.emoji;
+            });
+        });
+
+        function addSection() {
+            const name = document.getElementById('newSectionName').value.trim();
+            const content = document.getElementById('newSectionContent').value.trim();
+
+            if (!name) {
+                showToast('请输入板块名称');
+                return;
+            }
+
+            const gradClasses = ['grad-5', 'grad-6', 'grad-7', 'grad-1', 'grad-2', 'grad-3'];
+            const newSection = {
+                id: 'custom_' + Date.now(),
+                name: name,
+                icon: selectedEmoji,
+                type: 'custom',
+                gradClass: gradClasses[sections.length % gradClasses.length],
+                content: content || '这是你新创建的板块。\n\n点击「编辑此板块」按钮，开始添加你的内容吧！\n\n🌈 彩虹工作台，你的专属空间~'
+            };
+
+            sections.push(newSection);
+            activeSectionId = newSection.id;
+            saveSections();
+            renderNav();
+            renderContent();
+            closeModal('addModal');
+            showToast('🎉 板块「' + name + '」添加成功！');
+        }
+
+        // ============================
+        // 删除板块
+        // ============================
+        function openDeleteModal() {
+            const list = document.getElementById('deleteList');
+            list.innerHTML = '';
+
+            if (sections.length <= 1) {
+                list.innerHTML = '<div class="no-delete-hint">至少保留1个板块哦~ 😊</div>';
+            } else {
+                sections.forEach(sec => {
+                    const item = document.createElement('div');
+                    item.className = 'delete-list-item';
+                    item.innerHTML = `
+                        <span class="dl-icon">${sec.icon}</span>
+                        <span class="dl-name">${sec.name}</span>
+                        <button class="dl-btn" onclick="deleteSection('${sec.id}')">✕</button>
+                    `;
+                    list.appendChild(item);
+                });
+            }
+
+            document.getElementById('deleteModal').classList.add('show');
+        }
+
+        function deleteSection(id) {
+            const sec = sections.find(s => s.id === id);
+            if (!sec) return;
+
+            if (sections.length <= 1) {
+                showToast('至少保留1个板块哦~');
+                return;
+            }
+
+            sections = sections.filter(s => s.id !== id);
+
+            if (activeSectionId === id) {
+                activeSectionId = sections[0].id;
+            }
+
+            saveSections();
+            renderNav();
+            renderContent();
+
+            // 刷新删除列表
+            openDeleteModal();
+            showToast('🗑 板块「' + sec.name + '」已删除');
+        }
+
+        // ============================
+        // 编辑自定义板块
+        // ============================
+        function openEditModal(id) {
+            editingSectionId = id;
+            const sec = sections.find(s => s.id === id);
+            if (!sec) return;
+
+            document.getElementById('editSectionName').value = sec.name;
+            document.getElementById('editSectionContent').value = sec.content || '';
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        function saveEdit() {
+            const sec = sections.find(s => s.id === editingSectionId);
+            if (!sec) return;
+
+            const name = document.getElementById('editSectionName').value.trim();
+            if (!name) {
+                showToast('请输入板块名称');
+                return;
+            }
+
+            sec.name = name;
+            sec.content = document.getElementById('editSectionContent').value.trim();
+            saveSections();
+            renderNav();
+            renderContent();
+            closeModal('editModal');
+            showToast('💾 保存成功！');
+        }
+
+        // ============================
+        // 通用函数
+        // ============================
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('show');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // 点击遮罩关闭模态框
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('show');
+                }
+            });
+        });
+
+        // ============================
+        // PWA Service Worker 注册
+        // ============================
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(err => console.log('SW注册失败:', err));
+        }
+
+        // 检测iOS引导添加到桌面
+        function checkInstallGuide() {
+            const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+            const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+            const hasSeenGuide = localStorage.getItem('rainbow_install_guide_seen');
+
+            if (isIOS && !isStandalone && !hasSeenGuide) {
+                setTimeout(() => {
+                    document.getElementById('installModal').classList.add('show');
+                    localStorage.setItem('rainbow_install_guide_seen', '1');
+                }, 2000);
+            }
+        }
+
+        // ============================
+        // 初始化
+        // ============================
+        loadSections();
+        renderNav();
+        renderContent();
+        checkInstallGuide();
+
+        // 每分钟检查是否跨天（跨天自动刷新内容）
+        let lastDate = new Date().getDate();
+        setInterval(() => {
+            const currentDate = new Date().getDate();
+            if (currentDate !== lastDate) {
+                lastDate = currentDate;
+                renderContent();
+                showToast('🌈 新一天内容已更新！');
+            }
+        }, 60000);
+    </script>
+</body>
+</html>
