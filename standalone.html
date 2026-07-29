@@ -1743,6 +1743,9 @@
         // 数据层 - 板块定义与内容生成
         // ============================
 
+        // 应用版本号，用于检测是否需要刷新默认板块
+        const APP_VERSION = '3.1';
+
         // 每日种子（用于内容轮换）
         function getDaySeed() {
             const today = new Date();
@@ -2018,8 +2021,26 @@
 
         // 加载数据
         function loadSections() {
+            const savedVersion = localStorage.getItem('rainbow_app_version');
             const saved = localStorage.getItem('rainbow_sections');
-            if (saved) {
+
+            // 如果版本号不一致，使用新版默认板块（保留用户自定义板块和记账本数据）
+            if (savedVersion !== APP_VERSION) {
+                // 保留旧的自定义板块（非默认类型的）
+                let oldCustomSections = [];
+                if (saved) {
+                    try {
+                        const oldSections = JSON.parse(saved);
+                        const defaultIds = defaultSections.map(s => s.id);
+                        oldCustomSections = oldSections.filter(s => !defaultIds.includes(s.id));
+                    } catch(e) {}
+                }
+
+                sections = JSON.parse(JSON.stringify(defaultSections));
+                sections = sections.concat(oldCustomSections);
+                localStorage.setItem('rainbow_app_version', APP_VERSION);
+                saveSections();
+            } else if (saved) {
                 try {
                     sections = JSON.parse(saved);
                 } catch(e) {
