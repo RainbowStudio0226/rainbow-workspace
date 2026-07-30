@@ -1257,27 +1257,45 @@
         /* 记账本板块 */
         .account-input-row {
             display: flex;
+            flex-direction: column;
             gap: 8px;
             margin-bottom: 12px;
         }
 
-        .account-input-row input {
+        .account-input-row .input-line {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .account-input-row .input-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-sub);
+            min-width: 60px;
+            text-align: left;
+        }
+
+        .account-input-row input,
+        .account-input-row textarea {
             flex: 1;
             min-width: 0;
-            padding: 10px 8px;
+            padding: 10px 12px;
             border: 2px solid #FFD54F;
             border-radius: var(--radius-sm);
             font-size: 14px;
-            text-align: center;
             background: #FFFDE7;
+            font-family: inherit;
         }
 
-        .account-input-row input:focus {
+        .account-input-row input:focus,
+        .account-input-row textarea:focus {
             outline: none;
             border-color: var(--rainbow-2);
         }
 
-        .account-input-row input::placeholder {
+        .account-input-row input::placeholder,
+        .account-input-row textarea::placeholder {
             color: #B8A000;
             font-size: 12px;
         }
@@ -1317,10 +1335,28 @@
             font-size: 13px;
         }
 
+        .account-table-container {
+            max-height: 600px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: #fff;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+        }
+
+        .account-table-container::-webkit-scrollbar { width: 4px; }
+        .account-table-container::-webkit-scrollbar-thumb { background: #FFC75F; border-radius: 2px; }
+
+        .account-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
         .account-table th {
             background: linear-gradient(135deg, #FFC75F, #FF8E72);
             color: #fff;
-            padding: 10px 6px;
+            padding: 12px 8px;
             text-align: center;
             font-weight: 700;
             font-size: 12px;
@@ -1329,14 +1365,37 @@
             z-index: 5;
         }
 
-        .account-table th:first-child { border-radius: 8px 0 0 0; }
-        .account-table th:last-child { border-radius: 0 8px 0 0; }
+        .account-table th:first-child { border-radius: 8px 0 0 0; text-align:left; padding-left:14px;}
+        .account-table th:last-child { border-radius: 0 8px 0 0; text-align:left; padding-left:14px;}
 
         .account-table td {
-            padding: 8px 6px;
-            text-align: center;
+            padding: 10px 8px;
             border-bottom: 1px solid #FFF3E0;
             font-size: 13px;
+            vertical-align: top;
+        }
+
+        .account-table td:first-child {
+            text-align: left;
+            padding-left: 14px;
+            width: 64px;
+        }
+
+        .account-table td:nth-child(2) {
+            text-align: center;
+            width: 70px;
+        }
+
+        .account-table td:nth-child(3) {
+            text-align: left;
+            padding-left: 8px;
+            line-height: 1.5;
+        }
+
+        .account-table td:nth-child(4) {
+            text-align: right;
+            padding-right: 14px;
+            width: 36px;
         }
 
         .account-table tr:nth-child(even) td {
@@ -1354,30 +1413,47 @@
             font-weight: 700;
         }
 
-        .account-table .col-expense {
+        .account-table .col-rest {
+            color: #FF8E72;
+            font-weight: 700;
+            font-size: 12px;
+            background: linear-gradient(135deg, #FFF3E0, #FFFDE7);
+            padding: 4px 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .account-table .col-note {
+            color: var(--text-main);
+            font-size: 13px;
+            word-break: break-word;
+        }
+
+        .account-table .col-note .note-amount {
             color: #C62828;
             font-weight: 700;
+            margin: 0 1px;
         }
 
-        .account-table .col-profit {
+        .account-table .col-note .note-total {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 2px 8px;
+            background: linear-gradient(135deg, #FFE0EC, #FFF0F5);
+            color: #C62828;
             font-weight: 700;
-        }
-
-        .account-table .col-profit.positive { color: #2E7D32; }
-        .account-table .col-profit.negative { color: #C62828; }
-
-        .account-table .col-action {
-            width: 36px;
+            font-size: 11px;
+            border-radius: 10px;
         }
 
         .account-table .del-record-btn {
-            width: 26px;
-            height: 26px;
+            width: 24px;
+            height: 24px;
             border: none;
             border-radius: 50%;
             background: #FFE0EC;
             color: #FF4757;
-            font-size: 14px;
+            font-size: 12px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -1389,17 +1465,6 @@
             background: #FF4757;
             color: #fff;
         }
-
-        .account-table tfoot td {
-            background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
-            font-weight: 800;
-            font-size: 14px;
-            border-top: 2px solid #FFC75F;
-            border-bottom: none;
-        }
-
-        .account-table tfoot td:first-child { border-radius: 0 0 0 8px; }
-        .account-table tfoot td:last-child { border-radius: 0 0 8px 0; }
 
         .summary-card {
             background: #fff;
@@ -1744,7 +1809,7 @@
         // ============================
 
         // 应用版本号，用于检测是否需要刷新默认板块
-        const APP_VERSION = '3.1';
+        const APP_VERSION = '4.0';
 
         // 每日种子（用于内容轮换）
         function getDaySeed() {
@@ -2304,18 +2369,35 @@
             // 获取记账数据
             let records = JSON.parse(localStorage.getItem('rainbow_account_records') || '[]');
 
+            // 首次使用：写入截图中的种子数据（7月29天）
+            const SEED_FLAG = 'rainbow_account_seeded_v4';
+            if (!localStorage.getItem(SEED_FLAG)) {
+                records = getSeedRecords();
+                localStorage.setItem('rainbow_account_records', JSON.stringify(records));
+                localStorage.setItem(SEED_FLAG, '1');
+            }
+
             // 录入区域
             html += `
                 <div class="card" style="background:linear-gradient(135deg, #FFF8E1, #FFFDE7);">
                     <div class="card-title">
                         <span class="card-tag tag-warm">录入</span>
-                        <span>📝 今日记账</span>
+                        <span>📝 新增记账</span>
                     </div>
                     <div class="account-input-row">
-                        <input type="date" id="accDate" style="flex:0.8;" value="${new Date().toISOString().split('T')[0]}">
-                        <input type="number" class="income-input" id="accIncome" placeholder="收入¥" step="0.01" min="0">
-                        <input type="number" class="expense-input" id="accExpense" placeholder="支出¥" step="0.01" min="0">
-                        <button class="account-add-btn" onclick="addAccountRecord()">＋添加</button>
+                        <div class="input-line">
+                            <span class="input-label">📅 日期</span>
+                            <input type="date" id="accDate" value="${new Date().toISOString().split('T')[0]}">
+                        </div>
+                        <div class="input-line">
+                            <span class="input-label">💰 收入</span>
+                            <input type="number" class="income-input" id="accIncome" placeholder="收入金额（休息填0）" step="0.01" min="0">
+                        </div>
+                        <div class="input-line">
+                            <span class="input-label">📝 支出</span>
+                            <textarea class="expense-input" id="accNote" placeholder="支出备注（数字会被自动提取累加）"></textarea>
+                        </div>
+                        <button class="account-add-btn" onclick="addAccountRecord()">＋ 添加</button>
                     </div>
                 </div>
             `;
@@ -2333,8 +2415,13 @@
                 return html;
             }
 
-            // 按日期排序（新的在前）
-            records.sort((a, b) => b.date.localeCompare(a.date));
+            // 按日期升序（较早日期在前）
+            records.sort((a, b) => a.date.localeCompare(b.date));
+
+            // 预处理：计算每条记录的支出数字合计（写入r.expenseCalc）
+            records.forEach(r => {
+                r.expenseCalc = sumNumbersInText(r.note || '');
+            });
 
             // 统计数据
             const stats = calcAccountStats(records);
@@ -2475,48 +2562,43 @@
                 `;
             }
 
-            // 记录表格
-            const recentRecords = records.slice(0, 50); // 显示最近50条
+            // 记录表格（三列：日期/收入/支出备注，可上下滑动查看历史）
             html += `
-                <div style="font-size:13px; font-weight:700; color:var(--rainbow-2); margin:16px 0 8px; display:flex; align-items:center; gap:4px;">📋 收支明细（最近${recentRecords.length}条）</div>
-                <div class="card" style="padding:0; overflow:hidden;">
+                <div style="font-size:13px; font-weight:700; color:var(--rainbow-2); margin:16px 0 8px; display:flex; align-items:center; gap:4px;">📋 收支明细（共${records.length}条，上下滑动查看更多）</div>
+                <div class="account-table-container">
                     <table class="account-table">
                         <thead>
                             <tr>
-                                <th>时间</th>
-                                <th>收入</th>
-                                <th>支出</th>
-                                <th>净利润</th>
+                                <th>日期</th>
+                                <th>当日收入</th>
+                                <th>支出备注</th>
                                 <th></th>
                             </tr>
                         </thead>
                         <tbody>
             `;
 
-            recentRecords.forEach(r => {
-                const profit = (r.income || 0) - (r.expense || 0);
-                const profitClass = profit >= 0 ? 'positive' : 'negative';
+            records.forEach(r => {
                 const dateShort = r.date.substring(5); // MM-DD
+                const isRest = r.income === 0 && r.note;
+                const incomeCell = isRest
+                    ? '<span class="col-rest">休息</span>'
+                    : `<span class="col-income">¥${fmt(r.income)}</span>`;
+                const noteCell = r.note
+                    ? highlightNumbers(r.note, r.expenseCalc)
+                    : '<span style="color:#bbb;">—</span>';
+
                 html += `
                     <tr>
                         <td class="col-date">${dateShort}</td>
-                        <td class="col-income">${r.income ? '¥' + fmt(r.income) : '-'}</td>
-                        <td class="col-expense">${r.expense ? '¥' + fmt(r.expense) : '-'}</td>
-                        <td class="col-profit ${profitClass}">¥${fmt(profit)}</td>
-                        <td class="col-action"><button class="del-record-btn" onclick="delAccountRecord('${r.id}')">✕</button></td>
+                        <td>${incomeCell}</td>
+                        <td class="col-note">${noteCell}</td>
+                        <td><button class="del-record-btn" onclick="delAccountRecord('${r.id}')">✕</button></td>
                     </tr>
                 `;
             });
 
-            html += `</tbody><tfoot>
-                <tr>
-                    <td class="col-date">总计</td>
-                    <td class="col-income">¥${fmt(stats.totalIncome)}</td>
-                    <td class="col-expense">¥${fmt(stats.totalExpense)}</td>
-                    <td class="col-profit ${stats.totalProfit >= 0 ? 'positive' : 'negative'}">¥${fmt(stats.totalProfit)}</td>
-                    <td></td>
-                </tr>
-            </tfoot></table>
+            html += `</tbody></table>
                 </div>
             `;
 
@@ -2558,6 +2640,66 @@
             return n.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '.$1');
         }
 
+        // 提取备注文本中所有数字求和
+        function sumNumbersInText(text) {
+            if (!text) return 0;
+            const matches = text.match(/\d+(\.\d+)?/g);
+            if (!matches) return 0;
+            return matches.reduce((s, n) => s + parseFloat(n), 0);
+        }
+
+        // 高亮备注中的数字，并显示合计
+        function highlightNumbers(text, total) {
+            // 转义HTML特殊字符
+            const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const withHL = esc.replace(/(\d+(?:\.\d+)?)/g, '<span class="note-amount">$1</span>');
+            const totalTag = total > 0 ? `<div class="note-total">合计 ¥${fmt(total)}</div>` : '';
+            return withHL + totalTag;
+        }
+
+        // 种子数据：截图内的29条记账
+        function getSeedRecords() {
+            const Y = 2026;
+            const M = 7;
+            const data = [
+                { day:  1, income: 1110, note: '拿货2030 洗洁精30' },
+                { day:  2, income: 875,  note: '费油385 气135' },
+                { day:  3, income: 1086, note: '' },
+                { day:  4, income: 895,  note: '裹粉80 面包糠206 豆腐打包袋13 腌料1180' },
+                { day:  5, income: 805,  note: '手套34 保鲜膜50' },
+                { day:  6, income: 0,    note: '拿货1670' },
+                { day:  7, income: 0,    note: '拿货1670' },
+                { day:  8, income: 885,  note: '' },
+                { day:  9, income: 850,  note: '气135' },
+                { day: 10, income: 700,  note: '' },
+                { day: 11, income: 976,  note: '' },
+                { day: 12, income: 0,    note: '' },
+                { day: 13, income: 0,    note: '拿货1670' },
+                { day: 14, income: 1132, note: '' },
+                { day: 15, income: 1060, note: '' },
+                { day: 16, income: 990,  note: '拿货1296' },
+                { day: 17, income: 783,  note: '' },
+                { day: 18, income: 960,  note: '气135' },
+                { day: 19, income: 830,  note: '' },
+                { day: 20, income: 776,  note: '鸡腿袋子39 气135' },
+                { day: 21, income: 941,  note: '孜然380 面包糠206 手套45' },
+                { day: 22, income: 595,  note: '' },
+                { day: 23, income: 910,  note: '拿货880' },
+                { day: 24, income: 765,  note: '' },
+                { day: 25, income: 615,  note: '' },
+                { day: 26, income: 625,  note: '气135' },
+                { day: 27, income: 834,  note: '' },
+                { day: 28, income: 0,    note: '' },
+                { day: 29, income: 880,  note: '袋子260' }
+            ];
+            return data.map((r, i) => ({
+                id: 'seed_' + i,
+                date: `${Y}-${String(M).padStart(2, '0')}-${String(r.day).padStart(2, '0')}`,
+                income: r.income,
+                note: r.note
+            }));
+        }
+
         // 计算统计数据
         function calcAccountStats(records) {
             let totalIncome = 0, totalExpense = 0, totalCount = records.length;
@@ -2565,11 +2707,11 @@
 
             records.forEach(r => {
                 const inc = parseFloat(r.income) || 0;
-                const exp = parseFloat(r.expense) || 0;
+                const exp = parseFloat(r.expenseCalc) || 0;
                 totalIncome += inc;
                 totalExpense += exp;
 
-                const monthKey = r.date.substring(0, 7); // YYYY-MM
+                const monthKey = r.date.substring(0, 7);
                 if (!months[monthKey]) months[monthKey] = { income: 0, expense: 0, profit: 0, count: 0 };
                 months[monthKey].income += inc;
                 months[monthKey].expense += exp;
@@ -2590,26 +2732,37 @@
         function addAccountRecord() {
             const date = document.getElementById('accDate').value;
             const income = parseFloat(document.getElementById('accIncome').value) || 0;
-            const expense = parseFloat(document.getElementById('accExpense').value) || 0;
+            const note = (document.getElementById('accNote').value || '').trim();
 
             if (!date) { showToast('请选择日期'); return; }
-            if (income === 0 && expense === 0) { showToast('收入和支出不能都为0'); return; }
+            if (income === 0 && !note) { showToast('收入和支出不能同时为空'); return; }
 
             let records = JSON.parse(localStorage.getItem('rainbow_account_records') || '[]');
-            records.push({
-                id: 'r_' + Date.now(),
-                date: date,
-                income: income,
-                expense: expense
-            });
+
+            // 检查是否同一天已有记录，更新而非新增
+            const existingIdx = records.findIndex(r => r.date === date);
+            if (existingIdx >= 0) {
+                const newIncome = records[existingIdx].income + income;
+                const newNote = records[existingIdx].note + ' ' + note;
+                records[existingIdx].income = newIncome;
+                records[existingIdx].note = newNote.trim();
+                showToast('📅 同一天已有记录，已合并更新');
+            } else {
+                records.push({
+                    id: 'r_' + Date.now(),
+                    date: date,
+                    income: income,
+                    note: note
+                });
+                showToast('✅ 记账成功！');
+            }
+
             localStorage.setItem('rainbow_account_records', JSON.stringify(records));
 
-            // 清空输入
             document.getElementById('accIncome').value = '';
-            document.getElementById('accExpense').value = '';
+            document.getElementById('accNote').value = '';
 
             renderContent();
-            showToast('✅ 记账成功！');
         }
 
         // 删除记录
